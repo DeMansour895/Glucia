@@ -1,26 +1,5 @@
 from app_ressource import *
-
-DOSSIER = Path(__file__).parent
-
-CHEMIN_CSV = DOSSIER / 
-CHEMIN_SCHEMA = DOSSIER / "schema_test.sql"
-CHEMIN_DB = DOSSIER / "glucia.db"
-
-connexion = sqlite3.connect(CHEMIN_DB)
-try:
-    curseur = connexion.cursor()
-    sql_schema = CHEMIN_SCHEMA.read_text(encoding="utf-8")
-    curseur.executescript(sql_schema)
-    connexion.commit()
-    print("Base prête et table créée !")
-finally:
-    connexion.close()
-
-with open(CHEMIN_CSV, mode="r", encoding="utf-8", newline="") as f:
-
-from pathlib import Path
-import sqlite3
-import csv
+from database import con, curseur
 
 # Dossier du script : garantit que les chemins fonctionnent même si le projet est déplacé
 DOSSIER = Path(__file__).parent
@@ -30,9 +9,6 @@ VIDER_TABLE = False
 
 # Chemins des trois fichiers clés du module d'import
 CHEMIN_CSV = DOSSIER / "donnees_sante_abdourahmane.csv"
-CHEMIN_SCHEMA = DOSSIER / "schema.sql"
-CHEMIN_DB = DOSSIER / "glucia.db"
-
 
 def lire_colonne(ligne, nom_col, type_col="texte"):
     """Nettoie une cellule CSV et la convertit selon le type SQLite attendu.
@@ -66,17 +42,7 @@ requete = '''INSERT INTO donne_dulcisia (
     "context description"
 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'''
 
-connexion = sqlite3.connect(CHEMIN_DB)
-
 try:
-    curseur = connexion.cursor()
-
-    # Crée la table donne_dulcisia si elle n'existe pas encore (idempotent sur le schéma)
-    sql_schema = CHEMIN_SCHEMA.read_text(encoding="utf-8")
-    curseur.executescript(sql_schema)
-    connexion.commit()
-    print("Base prête et table créée !")
-
     # Nettoyage optionnel réservé aux phases de test contrôlées
     if VIDER_TABLE:
         curseur.execute("DELETE FROM donne_dulcisia")
@@ -117,7 +83,7 @@ try:
             curseur.execute(requete, valeurs)
 
     # Valide l'ensemble des insertions en une seule transaction
-    connexion.commit()
+    con.commit()
 
     # Contrôle post-import : volume total et bornes chronologiques de la base
     curseur.execute("SELECT MIN(date), MAX(date), COUNT(*) FROM donne_dulcisia")
@@ -125,4 +91,4 @@ try:
 
 finally:
     # Toujours fermer la connexion pour éviter de laisser le fichier .db verrouillé
-    connexion.close()    
+    con.close()    
