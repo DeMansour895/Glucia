@@ -4,9 +4,9 @@ try:
     con = sqlite3.connect("glucia.db")
     curseur = con.cursor()
 except sqlite3.Error as e:
-    print("Erreur de connexion à la base de données !", e)
+    messagebox.showerror("Erreur", f"Erreur de connexion à la base de données !\n{e}")
 except Exception as e:
-    print("Une erreur inattendue s'est produite, réessaye !", e)
+    messagebox.showerror("Erreur", f"Une erreur inattendue s'est produite, réessaye !\n{e}")
 
 def create_database():
     try:
@@ -42,9 +42,9 @@ def create_database():
         
         con.commit() # on valide les requetes sql qu'on a faites
     except sqlite3.Error as e:
-        print("Erreur de base de données lors de la création de la base de données !", e)
+        messagebox.showerror("Erreur", f"Erreur de base de données lors de la création de la base de données !\n{e}")
     except Exception as e:
-        print("Une erreur inattendue s'est produite, réessaye !", e)
+        messagebox.showerror("Erreur", f"Une erreur inattendue s'est produite, réessaye !\n{e}")
 
     finally:
         con.close() # on ferme la connexion à la bdd
