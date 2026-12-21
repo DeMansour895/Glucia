@@ -31,7 +31,6 @@ P_SMALL = 12
 CR_NORMAL = 8
 CR_BIG = 16
 
-# FUNCTION GLOBAL
 #DATE
 DATE_HEURE_ACTUELLE = datetime.now() # YYYY-MM-DD HH:MM:SS
 DATE_ACTUELLE = datetime.now().strftime("%Y-%m-%d") # YYYY-MM-DD
