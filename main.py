@@ -27,8 +27,12 @@ def lire_colonne(ligne, nom_col, type_col="texte"):
 
 def start_app():
     global VIDER_TABLE
-    fichier_csv = input("Veuillez entrer le nom du fichier avec son extension (.csv) : ").strip().strip('"').strip("'") # on enleve les espaces et les guillemets au début et à la fin
-    print(f"Fichier CSV sélectionné : {fichier_csv}")
+    print("TIPS -> Si vous n'entrez rien dans le input, le nom par défaut sera : 'donnees_sante_abdourahmane.csv'")
+    fichier_csv = input("Veuillez entrer le nom du fichier (ex: donnees.csv) : ").strip().strip('"').strip("'") # on enleve les espaces et les guillemets au début et à la fin
+
+    if fichier_csv == "":
+        fichier_csv = "donnees_sante_abdourahmane.csv"
+
     CHEMIN_CSV = DOSSIER / fichier_csv # Chemins des trois fichiers clés du module d'import
 
     try:
@@ -37,6 +41,7 @@ def start_app():
             curseur.execute("DELETE FROM donne_dulcisia")
 
         # Lecture streaming ligne par ligne : évite de charger tout le CSV en mémoire d'un coup
+        print(f"\n• Lecture de {fichier_csv} en cours...")
         with open(CHEMIN_CSV, mode="r", encoding="utf-8", newline="") as f:
             for ligne in csv.DictReader(f):
                 # Tuple aligné sur les 27 colonnes de la requête INSERT
